@@ -27,6 +27,7 @@ containers on a Synology NAS, or on any always-on Linux machine.
 - [Running costs](#running-costs)
 - [Results so far](#results-so-far)
 - [Lessons learned](#lessons-learned)
+- [Online CV and animated diagrams](#online-cv-and-animated-diagrams)
 - [Setup](#setup)
 - [Repository layout](#repository-layout)
 - [Roadmap](#roadmap)
@@ -207,6 +208,7 @@ More: [docs/safety.md](docs/safety.md).
 | Documents | LaTeX: moderncv via lualatex for CVs, xelatex for cover letters; Noto CJK fonts |
 | Job index | freehire.me public API (mirrors of sites that block automated reads) |
 | Tests | Node.js test harness that runs every Code node against fixtures |
+| Online CV | Static site built by Python from career-bank JSON, served by a Cloudflare Worker; animated SVG diagrams (CSS only) made by Claude Code subagents |
 
 ## Running costs
 
@@ -257,6 +259,22 @@ The pipeline made *drafting* nearly free. It did not make *applying well* free. 
 9. **Sites that block bots are a boundary, not a puzzle.** Alert emails, public mirrors and "please paste the JD" cover
    everything without bypassing anything.
 
+## Online CV and animated diagrams
+
+The career bank also builds an online CV: static pages generated from the verified records, with regional versions
+from one template, a visual one-pager and PDF, and a single list of facts that both the site and `/apply` may quote.
+
+Its Projects section has an **animated diagram for each of 15 projects**, made by two Claude Code subagents:
+
+- a **designer** that writes down the one thing a viewer must remember, builds the SVG (desktop and phone versions,
+  plus a company-free copy) from a Python generator, renders frames and fixes what it sees;
+- an independent **reviewer** that renders its own frames and runs a 3-second test, a story test, a facts test (every
+  label traced to the career bank), a craft test and a robustness test, then returns PASS or a ranked fix list.
+
+The animations are CSS only and rest on their final frame, so the static image, visitors without JavaScript and
+reduced-motion settings all get the finished picture. The site's source stays private because it holds the career
+record. How it works, the agents' rules and the frame-rendering trick: [docs/online-cv.md](docs/online-cv.md).
+
 ## Setup
 
 Full steps: [docs/architecture.md](docs/architecture.md). In short:
@@ -298,7 +316,7 @@ Full steps: [docs/architecture.md](docs/architecture.md). In short:
 │   ├── js/                       Code-node sources (lib, title gate, one file per workflow step)
 │   └── test.mjs                  runs every Code node against fixtures
 ├── examples/                     .env, queue, window/hold/budget files, allow-list, track overlay, career-bank templates
-└── docs/                         architecture, workflows, queue, Telegram, career bank, safety, builder, 中文簡介
+└── docs/                         architecture, workflows, queue, Telegram, career bank, safety, builder, online CV, 中文簡介
 ```
 
 Not in this repository, on purpose: the career bank, CVs, applications, trackers, recruiter lists, n8n exports with
@@ -306,10 +324,8 @@ credential ids, and anything naming employers or clients.
 
 ## Roadmap
 
-- **Online CV (WF7).** A static site generated from verified career-bank records, rebuilt through a pull request
-  whenever a record is verified.
-- **Visual CV variant.** A one-page version with a career timeline and skill-depth chart, for sending directly to a
-  person. ATS uploads stay on the single-column text CV.
+- **Diagram copies for the contract track.** The company-free versions of the project diagrams are built and checked;
+  they still need wiring into the contract-track pages.
 - **Response analytics.** Response rate by track, source, score and CV variant, so the title gate and thresholds can
   be tuned from data.
 - **Interview prep pack.** Likely questions and STAR answers drawn from the records that `/apply` used.

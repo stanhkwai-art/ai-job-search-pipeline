@@ -80,6 +80,19 @@ Runner 每 5 分鐘跑一次：
 5. **Contract 工幾個鐘就請到人。** 夜晚窗口平但慢，「急」同中午加跑一次 scrape 更重要。
 6. **n8n Code node 當程式碼管理。** 由 `.js` 檔生成 workflow，加離線測試（550 項）。CLI 匯入會令 workflow 變返未發佈，要再發佈。
 
+## 網上 CV 同動畫項目圖
+
+同一個 career bank 亦用嚟砌網上 CV：靜態網頁由已核實嘅紀錄生成，一個模板出幾個地區版本，另有一頁式視覺版同 PDF；
+網站同 `/apply` 只可以引用同一份事實清單。
+
+Projects 部分 **15 個項目每個都有動畫圖**，由兩個 Claude Code subagent 做：
+- **設計 agent**：先寫低「睇嘅人要記住嘅一樣嘢」，用 Python 生成 SVG（電腦版、手機版，同埋冇公司名嘅版本），出 frame 自己檢查再改。
+- **審查 agent**：獨立出 frame，做 3 秒測試、故事測試、事實測試（每個標籤都要喺 career bank 搵到出處）、
+  排版測試同穩定性測試，然後畀 PASS 或者按嚴重程度排好嘅修改清單。
+
+動畫只用 CSS，停喺最後一格，所以靜態圖、冇 JavaScript 嘅瀏覽器同「減少動態效果」設定都會見到完整畫面。
+網站原始碼係 private（因為有工作紀錄），做法詳見 [online-cv.md](online-cv.md)（英文）。
+
 ## 開始
 
 詳細步驟見 [architecture.md](architecture.md)。簡單講：
