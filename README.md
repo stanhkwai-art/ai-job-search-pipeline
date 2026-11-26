@@ -4,6 +4,8 @@
 your recorded experience, and drafts a tailored CV, cover letter and screening answers overnight. Results arrive on
 Telegram. You decide what gets sent, and you send it yourself.
 
+<p align="center"><img src="docs/img/pipeline.svg" width="100%" alt="Pipeline: job alerts, title gate, score 1 to 5, Telegram digest, tailored CV pack overnight, you decide. 69 CV packs in the first fortnight, 8 n8n workflows, 550 offline tests, 0 applications sent automatically."></p>
+
 Built with [Claude Code](https://www.anthropic.com/claude-code) (headless), [n8n](https://n8n.io) and the open-source
 [ai-job-search](https://github.com/ai-job-search-dev/ai-job-search) skills (`/scrape`, `/apply`). It runs in two Docker
 containers on a Synology NAS, or on any always-on Linux machine.
@@ -54,6 +56,12 @@ The judgement (is this worth applying for, is this CV honest, do I press send) s
 | **Track** | Gmail receipts update `applications.csv`. Recruiter replies are classified, follow-ups and check-ins become Gmail drafts, and a weekly HTML report sums it all up. |
 
 You can also send any job link, or paste a job description, to the Telegram bot.
+
+**What it looks like.** A morning digest with a ✍️ button per job, then a CV pack with a verdict, questions for you and
+the files:
+
+<p align="center"><img src="docs/img/telegram-example.png" width="420" alt="Example Telegram chat: a morning job digest with request buttons, then a CV-ready message with a verdict, a question about unrecorded experience and the CV and cover letter files. Fictional jobs."></p>
+<p align="center"><sub>Illustrative only: fictional jobs and companies, translated from the bot's Cantonese.</sub></p>
 
 ## Architecture
 

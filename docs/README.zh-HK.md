@@ -4,6 +4,8 @@
 夜晚自動幫你寫度身 CV、cover letter 同 screener 建議答案，再喺 Telegram 通知你。寄唔寄、點寄，由你自己決定，
 亦由你自己撳 Submit。
 
+<p align="center"><img src="img/pipeline.svg" width="100%" alt="流程：job alert、職銜篩選、評分、Telegram 摘要、夜晚整 CV、你自己決定。"></p>
+
 用 Claude Code（headless 模式）、n8n 同開源嘅 [ai-job-search](https://github.com/ai-job-search-dev/ai-job-search) skills
 （`/scrape`、`/apply`）砌成，喺 Synology NAS（或者任何長開嘅 Linux 機）用兩個 Docker container 行。
 
@@ -28,6 +30,9 @@
 | 追蹤 | Gmail 收據自動更新 `applications.csv`；招聘回覆自動分類；跟進同 check-in 開 Gmail 草稿；每週 HTML 報告 |
 
 你亦可以直接傳職位連結或者貼 JD 畀 Telegram bot。
+
+<p align="center"><img src="img/telegram-example.png" width="380" alt="Telegram 示範：每朝摘要同 CV 整好嘅訊息（虛構職位）"></p>
+<p align="center"><sub>示範圖：職位同公司都係虛構，文字由 bot 嘅廣東話譯做英文。</sub></p>
 
 ## n8n workflow 一覽
 
